@@ -1,0 +1,41 @@
+{
+  "name": "avisafe-pro-luxury",
+  "version": "2.0.0",
+  "description": "AviSafe Pro Luxury Edition - aviation safety inspection system",
+  "main": "main.js",
+  "author": "Ahmed Ashraf",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build-win": "electron-builder --win nsis",
+    "build-portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.avisafe.pro.luxury",
+    "productName": "AviSafe Pro Luxury",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
